@@ -1,0 +1,68 @@
+{
+  "project_info": {
+    "project_number": "458585967366",
+    "firebase_url": "https://mydatabase-2e7c4-default-rtdb.firebaseio.com",
+    "project_id": "mydatabase-2e7c4",
+    "storage_bucket": "mydatabase-2e7c4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:458585967366:android:26c21dc1a3774a7508ec87",
+        "android_client_info": {
+          "package_name": "com.adrianhelo.ecommerceapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCwh2pg0Kdl0ADkHuRjlGGLTse4Va9G_rA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:458585967366:android:9b3f83131ce77ced08ec87",
+        "android_client_info": {
+          "package_name": "com.adrianhelo.journalapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCwh2pg0Kdl0ADkHuRjlGGLTse4Va9G_rA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:458585967366:android:762d0b0c818a0be008ec87",
+        "android_client_info": {
+          "package_name": "com.adrianhelo.kotlinbasics"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCwh2pg0Kdl0ADkHuRjlGGLTse4Va9G_rA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
