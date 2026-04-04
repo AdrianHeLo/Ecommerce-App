@@ -9,7 +9,7 @@
         android:layout_height="match_parent"
         android:background="@color/sunglow"
         android:fitsSystemWindows="true"
-        tools:context=".presentation.CategoryItems">
+        tools:context=".presentation.CategoryActivity.CategoryItems">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recycler_container_category_items"

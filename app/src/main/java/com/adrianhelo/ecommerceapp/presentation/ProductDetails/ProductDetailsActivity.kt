@@ -1,17 +1,12 @@
 package com.adrianhelo.ecommerceapp.presentation.ProductDetails
 
 import android.os.Bundle
-import android.util.Log
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import com.adrianhelo.ecommerceapp.R
 import com.adrianhelo.ecommerceapp.data.Product
 import com.adrianhelo.ecommerceapp.databinding.ActivityProductDetailsBinding
-import com.adrianhelo.ecommerceapp.domain.ProductModule
 import com.adrianhelo.ecommerceapp.presentation.ViewModel.ViewModel
 import com.bumptech.glide.Glide
 import dagger.hilt.android.AndroidEntryPoint

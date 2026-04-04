@@ -7,17 +7,17 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.adrianhelo.ecommerceapp.databinding.ItemProductBinding
-import com.adrianhelo.ecommerceapp.domain.ProductModule
+import com.adrianhelo.ecommerceapp.domain.ProductModel
 import com.bumptech.glide.Glide
 
-class ProductAdapter(private val onProductListener: (ProductModule) -> Unit): ListAdapter<ProductModule, ProductAdapter.ProductViewHolder>(ProductDiffCallback){
+class ProductAdapter(private val onProductListener: (ProductModel) -> Unit): ListAdapter<ProductModel, ProductAdapter.ProductViewHolder>(ProductDiffCallback){
 
-        object ProductDiffCallback: DiffUtil.ItemCallback<ProductModule>() {
-            override fun areItemsTheSame(oldItem: ProductModule, newItem: ProductModule): Boolean {
+        object ProductDiffCallback: DiffUtil.ItemCallback<ProductModel>() {
+            override fun areItemsTheSame(oldItem: ProductModel, newItem: ProductModel): Boolean {
                 return oldItem.productName == newItem.productName
             }
 
-            override fun areContentsTheSame(oldItem: ProductModule, newItem: ProductModule): Boolean {
+            override fun areContentsTheSame(oldItem: ProductModel, newItem: ProductModel): Boolean {
                 return oldItem == newItem
             }
         }
