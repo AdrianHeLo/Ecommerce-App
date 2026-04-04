@@ -6,7 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.adrianhelo.ecommerceapp.data.Product
 import com.adrianhelo.ecommerceapp.di.RepositoryModule
 import com.adrianhelo.ecommerceapp.domain.CategoryModel
-import com.adrianhelo.ecommerceapp.domain.ProductModule
+import com.adrianhelo.ecommerceapp.domain.ProductModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -18,7 +18,7 @@ class ViewModel @Inject constructor(private val repositoryModule: RepositoryModu
         return repositoryModule.fetchCategories()
     }
 
-    fun getProductsList(categoryName: String): MutableLiveData<List<ProductModule>>{
+    fun getProductsList(categoryName: String): MutableLiveData<List<ProductModel>>{
         return repositoryModule.fetchProducts(categoryName)
     }
 
@@ -41,6 +41,10 @@ class ViewModel @Inject constructor(private val repositoryModule: RepositoryModu
 
     fun clearCartItems() = viewModelScope.launch {
         repositoryModule.clearCartItems()
+    }
+
+    fun savePurchase(product: Product){
+        repositoryModule.savePurchase(product)
     }
 
 

@@ -6,15 +6,18 @@ import com.adrianhelo.ecommerceapp.R
 import com.adrianhelo.ecommerceapp.data.CartDao
 import com.adrianhelo.ecommerceapp.data.Product
 import com.adrianhelo.ecommerceapp.domain.CategoryModel
-import com.adrianhelo.ecommerceapp.domain.ProductModule
+import com.adrianhelo.ecommerceapp.domain.ProductModel
 import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 class RepositoryModule @Inject constructor(private val firestore: FirebaseFirestore, private val cartDao: CartDao){
 
     fun fetchCategories(): MutableLiveData<List<CategoryModel>>{
 
-        var categoriesList = MutableLiveData<List<CategoryModel>>()
+        val categoriesList = MutableLiveData<List<CategoryModel>>()
         val catImages = mapOf(
             "Electronics" to R.drawable.electronic,
             "Jewelry" to R.drawable.jewellery,
@@ -23,7 +26,7 @@ class RepositoryModule @Inject constructor(private val firestore: FirebaseFirest
         )
 
         firestore.collection("categories").get().addOnSuccessListener { documents ->
-            var category = documents.map{ document ->
+            val category = documents.map{ document ->
                 val imageRes = catImages[document.id] ?: R.drawable.ic_launcher_background
                 CategoryModel(categoryName = document.id, imageCategory = imageRes)
             }
@@ -36,11 +39,11 @@ class RepositoryModule @Inject constructor(private val firestore: FirebaseFirest
         return categoriesList
     }
 
-    fun fetchProducts(categoryName: String): MutableLiveData<List<ProductModule>>{
-        var productList = MutableLiveData<List<ProductModule>>()
+    fun fetchProducts(categoryName: String): MutableLiveData<List<ProductModel>>{
+        val productList = MutableLiveData<List<ProductModel>>()
         firestore.collection("categories").document(categoryName).collection("products").get().addOnSuccessListener { documents ->
             val product = documents.map{ document ->
-                ProductModule(
+                ProductModel(
                     id = document.id,
                     productName = document.getString("productName") ?: "",
                     productPrice = document.getDouble("productPrice") ?: 0.0,
@@ -52,6 +55,14 @@ class RepositoryModule @Inject constructor(private val firestore: FirebaseFirest
             Log.e("Error", error.message.toString())
         }
         return productList
+    }
+
+    fun savePurchase(product: Product){
+        firestore.collection("purchases").add(product).addOnSuccessListener {
+            CoroutineScope(Dispatchers.IO).launch {
+                clearCartItems()
+            }
+        }
     }
 
     suspend fun insertProductToCart(cartItem: Product){

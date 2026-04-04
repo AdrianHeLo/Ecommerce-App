@@ -22,7 +22,7 @@
             android:name=".presentation.ProductDetails.ProductDetailsActivity"
             android:exported="false" />
         <activity
-            android:name=".presentation.CategoryItems"
+            android:name=".presentation.CategoryActivity.CategoryItems"
             android:exported="false" />
         <activity
             android:name=".presentation.MainActivity.MainActivity"

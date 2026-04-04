@@ -45,9 +45,8 @@ class CartActivity : AppCompatActivity() {
         }
 
         binding.checkOutCartItem.setOnClickListener {
-
+            savePurchase()
         }
-
 
     }
 
@@ -56,5 +55,14 @@ class CartActivity : AppCompatActivity() {
         val updateCartItems = viewModel.getCartItems().value?.toMutableList()
         cartAdapter.submitList(updateCartItems)
     }
+
+    private fun savePurchase(){
+        viewModel.getCartItems().observe(this){ purchasedItems ->
+            for (item in purchasedItems){
+                viewModel.savePurchase(item)
+            }
+        }
+    }
+
 
 }

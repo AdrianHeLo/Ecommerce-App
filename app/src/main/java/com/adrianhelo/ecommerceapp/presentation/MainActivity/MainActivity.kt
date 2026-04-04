@@ -9,7 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import com.adrianhelo.ecommerceapp.databinding.ActivityMainBinding
 import com.adrianhelo.ecommerceapp.presentation.CartActivity.CartActivity
-import com.adrianhelo.ecommerceapp.presentation.CategoryItems
+import com.adrianhelo.ecommerceapp.presentation.CategoryActivity.CategoryItems
 import com.adrianhelo.ecommerceapp.presentation.ViewModel.ViewModel
 import com.adrianhelo.ecommerceapp.util.CategoryAdapter
 import dagger.hilt.android.AndroidEntryPoint

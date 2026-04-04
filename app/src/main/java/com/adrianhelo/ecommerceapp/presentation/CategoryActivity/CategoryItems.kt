@@ -1,19 +1,14 @@
-package com.adrianhelo.ecommerceapp.presentation
+package com.adrianhelo.ecommerceapp.presentation.CategoryActivity
 
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.adrianhelo.ecommerceapp.R
 import com.adrianhelo.ecommerceapp.databinding.ActivityCategoryItemsBinding
-import com.adrianhelo.ecommerceapp.databinding.ItemProductBinding
-import com.adrianhelo.ecommerceapp.domain.ProductModule
+import com.adrianhelo.ecommerceapp.domain.ProductModel
 import com.adrianhelo.ecommerceapp.presentation.ProductDetails.ProductDetailsActivity
 import com.adrianhelo.ecommerceapp.presentation.ViewModel.ViewModel
 import com.adrianhelo.ecommerceapp.util.ProductAdapter
@@ -54,7 +49,7 @@ class CategoryItems : AppCompatActivity() {
 
     }
 
-    private fun onClickedProduct(selectProduct: ProductModule) {
+    private fun onClickedProduct(selectProduct: ProductModel) {
         var intent = Intent(this, ProductDetailsActivity::class.java)
         intent.putExtra("PRODUCT_NAME", selectProduct.productName)
         intent.putExtra("PRODUCT_PRICE", selectProduct.productPrice)
