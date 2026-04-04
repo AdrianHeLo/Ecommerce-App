@@ -16,6 +16,9 @@
         android:theme="@style/Theme.EcommerceApp"
         tools:targetApi="31">
         <activity
+            android:name=".presentation.CartActivity.CartActivity"
+            android:exported="false" />
+        <activity
             android:name=".presentation.ProductDetails.ProductDetailsActivity"
             android:exported="false" />
         <activity

@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.adrianhelo.ecommerceapp.R
+import com.adrianhelo.ecommerceapp.data.Product
 import com.adrianhelo.ecommerceapp.databinding.ActivityProductDetailsBinding
 import com.adrianhelo.ecommerceapp.domain.ProductModule
 import com.adrianhelo.ecommerceapp.presentation.ViewModel.ViewModel
@@ -30,7 +31,7 @@ class ProductDetailsActivity : AppCompatActivity() {
         val productName = intent.getStringExtra("PRODUCT_NAME") ?: ""
         val productPrice = intent.getDoubleExtra("PRODUCT_PRICE", 0.0)
         val productImage = intent.getStringExtra("PRODUCT_IMAGE") ?: ""
-        val productId = intent.getStringExtra("PRODUCT_ID") ?: "0"
+        val productId = intent.getIntExtra("PRODUCT_ID", 0)
 
         binding.titleProductDetail.text = productName
         binding.priceProductDetail.text = "$ ${productPrice.toString()}"
@@ -38,12 +39,13 @@ class ProductDetailsActivity : AppCompatActivity() {
         Glide.with(this).load(productImage).into(binding.imageProductDetail)
 
         binding.addToCartButton.setOnClickListener {
-            addToCart(ProductModule(productId, productName, productPrice, productImage))
+            addToCart(Product(productId, productName, productPrice, productImage))
         }
 
     }
 
-    private fun addToCart(productModule: ProductModule) {
-        Toast.makeText(this, "Item clicked", Toast.LENGTH_LONG).show()
+    private fun addToCart(product: Product) {
+        viewModel.insertProductToCart(product)
+        Toast.makeText(this, "Added to Cart!", Toast.LENGTH_LONG).show()
     }
 }

@@ -8,6 +8,7 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import com.adrianhelo.ecommerceapp.databinding.ActivityMainBinding
+import com.adrianhelo.ecommerceapp.presentation.CartActivity.CartActivity
 import com.adrianhelo.ecommerceapp.presentation.CategoryItems
 import com.adrianhelo.ecommerceapp.presentation.ViewModel.ViewModel
 import com.adrianhelo.ecommerceapp.util.CategoryAdapter
@@ -30,6 +31,11 @@ class MainActivity : AppCompatActivity() {
         adapter = CategoryAdapter { categoryName ->
             var intent = Intent(this, CategoryItems::class.java)
             intent.putExtra("CategoryName", categoryName)
+            startActivity(intent)
+        }
+
+        binding.viewCartButtonMainActivity.setOnClickListener {
+            val intent = Intent(this, CartActivity::class.java)
             startActivity(intent)
         }
 
