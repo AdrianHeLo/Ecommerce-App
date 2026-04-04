@@ -9,7 +9,6 @@
 
 ## 🚀 Características
 - Interfaz de usuario limpia e intuitiva.
-- Autenicación de usuario.
 - Sigue las mejores prácticas de Android.
 
 ## 🛠️ Tecnología utilizada
@@ -19,17 +18,17 @@
 - LiveData y DataBinding.
 - Arquitectura MVVM.
 - Glide.
-- Lottie. 
 
 ## 📌 Mejoras futuras
-- 
-- 
+- Autenicación de usuario.
+- Añadir animación al iniciar la app.
 
 ## 📱 Screenshots
 <p align="center">
-  <img src="app/src/main/res/raw/home_screenshot.png" width="250"/>
-  <img src="app/src/main/res/raw/menu_screenshot.png" width="250"/>
-  <img src="app/src/main/res/raw/about_screenshot.png" width="250"/>
+  <img src="https://github.com/AdrianHeLo/Ecommerce-App/blob/main/app/src/main/java/com/adrianhelo/ecommerceapp/presentation/screenshots/Screenshot_20260404_091725.png" width="250"/>
+  <img src="https://github.com/AdrianHeLo/Ecommerce-App/blob/main/app/src/main/java/com/adrianhelo/ecommerceapp/presentation/screenshots/Screenshot_20260404_091810.png" width="250"/>
+    <img src="https://github.com/AdrianHeLo/Ecommerce-App/blob/main/app/src/main/java/com/adrianhelo/ecommerceapp/presentation/screenshots/Screenshot_20260404_091829.png" width="250"/>
+    <img src="https://github.com/AdrianHeLo/Ecommerce-App/blob/main/app/src/main/java/com/adrianhelo/ecommerceapp/presentation/screenshots/Screenshot_20260404_091855.png" width="250"/>
 </p>
 
 ## 🎥 Demo
