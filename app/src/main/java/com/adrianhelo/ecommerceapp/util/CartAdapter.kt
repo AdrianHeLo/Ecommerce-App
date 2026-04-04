@@ -42,7 +42,6 @@ class CartAdapter(val onItemListener: (Product) -> Unit):
         Glide.with(holder.itemView.context).load(itemPosition.imageUrl).into(holder.productImage)
         holder.removeItem.setOnClickListener {
             onItemListener(itemPosition)
-            Log.i("CART_ADAPTER", itemPosition.toString())
         }
     }
 

@@ -35,7 +35,7 @@ class ViewModel @Inject constructor(private val repositoryModule: RepositoryModu
         return itemList
     }
 
-    fun deleteProductOfCart(productId: String) = viewModelScope.launch {
+    fun deleteProductOfCart(productId: Int) = viewModelScope.launch {
         repositoryModule.deleteProductOfCart(productId)
     }
 

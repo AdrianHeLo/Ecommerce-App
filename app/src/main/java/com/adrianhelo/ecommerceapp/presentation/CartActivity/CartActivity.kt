@@ -1,6 +1,7 @@
 package com.adrianhelo.ecommerceapp.presentation.CartActivity
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -40,6 +41,7 @@ class CartActivity : AppCompatActivity() {
 
         binding.clearCartItem.setOnClickListener {
             viewModel.clearCartItems()
+            cartAdapter.submitList(emptyList())
         }
 
         binding.checkOutCartItem.setOnClickListener {

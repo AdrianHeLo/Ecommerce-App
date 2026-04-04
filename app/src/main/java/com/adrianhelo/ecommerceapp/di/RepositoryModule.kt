@@ -62,7 +62,7 @@ class RepositoryModule @Inject constructor(private val firestore: FirebaseFirest
         return cartDao.getCartItems()
     }
 
-    suspend fun deleteProductOfCart(productId: String){
+    suspend fun deleteProductOfCart(productId: Int){
         return cartDao.deleteProductOfCart(productId)
     }
 
